@@ -1,0 +1,141 @@
+/* ---------- Base ---------- */
+:root {
+  color-scheme: light;
+  --negro: #000;
+  --blanco: #fff;
+  --foto: #eceff1;    /* fondo detrás de las camisetas */
+  --linea: #d3d7da;
+  --gris: #5a5f63;
+  --margen: max(16px, 3.2vw);
+}
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+html { scroll-padding-top: 72px; }
+body { margin: 0; background: var(--blanco); color: var(--negro); font: 16px/1.5 Montserrat, Arial, sans-serif; overflow-x: clip; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p { margin: 0; }
+h1, h2 { font-weight: 800; line-height: 1.02; text-transform: uppercase; letter-spacing: -.02em; }
+button, input { font: inherit; color: inherit; border-radius: 0; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #0057b8; outline-offset: 2px; }
+
+.boton { display: inline-flex; align-items: center; justify-content: space-between; gap: 28px; min-height: 50px; padding: 0 18px; border: 1px solid var(--negro); background: var(--negro); color: var(--blanco); font-weight: 800; font-size: 14px; text-transform: uppercase; }
+.boton::after { content: "→"; font-size: 20px; transition: transform .2s; }
+.boton:hover { background: var(--blanco); color: var(--negro); }
+.boton:hover::after { transform: translateX(4px); }
+
+/* ---------- Cabecera ---------- */
+.cabecera { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: clamp(16px, 3vw, 44px); height: 72px; padding: 0 var(--margen); background: var(--blanco); border-bottom: 1px solid var(--linea); }
+.logo img { width: 84px; }
+.logo { flex: none; }
+.cabecera nav { display: flex; gap: clamp(14px, 2.2vw, 32px); margin: 0 auto; }
+.cabecera nav a { display: flex; align-items: center; height: 72px; font-weight: 800; font-size: 14px; text-transform: uppercase; border-bottom: 3px solid transparent; }
+.cabecera nav a:hover, .cabecera nav a.activo { border-color: var(--negro); }
+#buscar { width: 210px; height: 44px; padding: 0 14px; border: 0; background: var(--foto); -webkit-appearance: none; appearance: none; }
+#buscar::placeholder { color: var(--gris); }
+
+/* ---------- Portada ---------- */
+.portada { position: relative; background: #e2e1dd; }
+.portada img { width: 100%; height: min(56vw, calc(100svh - 110px)); min-height: 420px; object-fit: cover; object-position: 60% 20%; }
+.portada div { position: absolute; left: var(--margen); bottom: clamp(24px, 5vw, 72px); max-width: 48%; }
+.portada h1 { width: fit-content; padding: 10px 16px; background: var(--blanco); font-size: clamp(36px, 5vw, 76px); }
+.portada p { width: fit-content; margin: 4px 0 16px; padding: 8px 16px; background: var(--blanco); font-size: clamp(16px, 1.5vw, 20px); }
+
+/* ---------- Clubes y selecciones ---------- */
+.bloques { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px var(--margen) 0; }
+.bloques a { position: relative; overflow: hidden; background: var(--foto); }
+.bloques img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 12%; transition: transform .5s; }
+.bloques a:hover img { transform: scale(1.03); }
+.bloques span { position: absolute; left: 0; bottom: 0; padding: 14px 20px; background: var(--blanco); font-weight: 800; font-size: clamp(17px, 2.2vw, 28px); line-height: 1; text-transform: uppercase; }
+
+/* ---------- Catálogo ---------- */
+.catalogo { padding: clamp(40px, 6vw, 80px) var(--margen); }
+.titulo { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+.titulo h2 { font-size: clamp(28px, 4vw, 52px); }
+.titulo p { color: var(--gris); }
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 24px; }
+.filtros button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--linea); background: var(--blanco); font-size: 14px; }
+.filtros button:hover { border-color: var(--negro); }
+.filtros button[aria-pressed=true] { background: var(--negro); border-color: var(--negro); color: var(--blanco); }
+.filtros i { width: 14px; height: 14px; border-radius: 50%; border: 1px solid #0003; }
+.rejilla { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px 12px; }
+
+.tarjeta { display: block; border: 1px solid transparent; }
+.tarjeta:hover { border-color: var(--negro); }
+.tarjeta .foto { position: relative; display: block; aspect-ratio: 1; background: var(--foto); overflow: hidden; }
+.tarjeta img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tarjeta .segunda { object-position: 50% 15%; opacity: 0; transition: opacity .25s; }
+@media (hover: hover) { .tarjeta:hover .segunda { opacity: 1; } }
+.etiqueta { position: absolute; left: 0; top: 12px; z-index: 1; padding: 4px 10px; background: var(--blanco); font-size: 13px; font-weight: 600; }
+.tarjeta .datos { display: block; padding: 12px 10px 14px; font-size: 14px; line-height: 1.4; }
+.tarjeta b { display: block; font-size: 15px; font-weight: 600; }
+.tarjeta small { display: block; font-size: 14px; color: var(--gris); }
+.tarjeta strong { display: block; margin-top: 4px; }
+.vacio { padding: 40px 0; }
+.vacio button { min-height: 44px; padding: 0; border: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- Página de camiseta ---------- */
+.volver { display: inline-flex; align-items: center; min-height: 56px; padding: 0 var(--margen); font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.ficha { display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 30vw, 440px); align-items: start; }
+.galeria { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.galeria span { position: relative; display: block; aspect-ratio: 4 / 5; background: var(--foto); }
+.galeria img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.galeria span:first-child img { object-fit: contain; }
+.galeria span:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
+.info { position: sticky; top: 72px; padding: clamp(20px, 3vw, 48px) var(--margen) 40px clamp(20px, 3vw, 48px); }
+.info h1 { margin: 6px 0 4px; font-size: clamp(30px, 3.2vw, 46px); overflow-wrap: break-word; }
+.info .version { font-size: 20px; }
+.info .precio { margin-top: 16px; font-size: 22px; font-weight: 800; }
+.info h2 { margin: 28px 0 10px; font-size: 15px; letter-spacing: 0; }
+.tallas { display: flex; flex-wrap: wrap; gap: 4px; }
+.tallas button { min-width: 56px; min-height: 48px; padding: 0 12px; border: 1px solid var(--linea); background: var(--blanco); }
+.tallas button:hover { border-color: var(--negro); }
+.tallas button[aria-pressed=true] { background: var(--negro); color: var(--blanco); border-color: var(--negro); }
+.info .boton { width: 100%; margin-top: 24px; }
+.info dl { display: grid; grid-template-columns: auto 1fr; margin: 28px 0 0; border-top: 1px solid var(--linea); }
+.info dt, .info dd { margin: 0; padding: 12px 0; border-bottom: 1px solid var(--linea); }
+.info dt { padding-right: 24px; color: var(--gris); }
+.info dd { text-align: right; font-weight: 600; }
+.mas { padding: clamp(40px, 6vw, 80px) var(--margen); }
+.mas h2 { margin-bottom: 22px; font-size: clamp(24px, 3vw, 38px); }
+
+/* Aviso cuando falta una foto */
+.sin-foto::after { content: "Falta la foto"; position: absolute; inset: 0; display: grid; place-items: center; color: var(--gris); font-size: 14px; }
+
+/* ---------- Pie ---------- */
+footer { display: grid; grid-template-columns: auto 1fr; gap: 24px 40px; align-items: center; padding: clamp(36px, 5vw, 64px) var(--margen); background: var(--negro); color: var(--blanco); }
+footer img { width: 130px; }
+footer nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 28px; }
+footer nav a { display: flex; align-items: center; min-height: 44px; font-weight: 600; }
+footer nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+footer p { grid-column: 1 / -1; max-width: 70ch; color: #b9bdc0; font-size: 13px; }
+
+/* ---------- Tablet y celular ---------- */
+@media (max-width: 1000px) {
+  .rejilla { grid-template-columns: repeat(3, 1fr); }
+  .ficha { grid-template-columns: minmax(0, 1fr); }
+  .info { position: static; padding-inline: var(--margen); }
+}
+@media (max-width: 640px) {
+  html { scroll-padding-top: 108px; }
+  .cabecera { flex-wrap: wrap; justify-content: space-between; gap: 0 16px; height: auto; padding-top: 8px; }
+  .logo img { width: 72px; }
+  #buscar { flex: 1; width: auto; max-width: 220px; }
+  .cabecera nav { order: 3; flex: 1 0 100%; justify-content: space-between; margin: 0; }
+  .cabecera nav a { height: 46px; }
+  .portada img { height: 104vw; min-height: 0; object-position: 58% 0; }
+  .portada div { position: static; max-width: none; padding: 22px var(--margen) 28px; background: var(--blanco); }
+  .portada h1, .portada p { padding: 0; }
+  .portada p { margin: 8px 0 18px; }
+  .bloques { gap: 4px; padding-top: 0; }
+  .bloques span { padding: 10px 12px; font-size: 15px; }
+  .rejilla { grid-template-columns: 1fr 1fr; gap: 16px 4px; margin-inline: calc(var(--margen) * -1 + 4px); }
+  .filtros { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--margen) * -1); padding-inline: var(--margen); scrollbar-width: none; }
+  .filtros button { flex: none; }
+  .galeria { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
+  .galeria span, .galeria span:last-child:nth-child(odd) { flex: 0 0 88%; aspect-ratio: 4 / 5; scroll-snap-align: start; }
+  footer { grid-template-columns: 1fr; }
+  footer nav { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
