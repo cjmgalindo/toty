@@ -23,10 +23,30 @@
       <span class="datos"><b>${esc(c.equipo)}</b><small>${esc(c.version)}</small>${c.precio ? `<strong>${esc(c.precio)}</strong>` : ''}</span>
     </a></li>`;
 
-  function pintarPortada() {
-    const c = CAMISETAS.find(x => x.id === TIENDA.portada.camiseta) || CAMISETAS[CAMISETAS.length - 1];
-    $('portada').innerHTML = foto(TIENDA.portada.foto || c.fotos[1], 'Modelo con la camiseta ' + nombre(c)) +
-      `<div><h1>${esc(c.equipo)}</h1><p>Camiseta ${esc(c.version)}</p><a class="boton" href="#${esc(c.id)}">Ver camiseta</a></div>`;
+    function pintarPortada() {
+    const CANTIDAD = 5;      // cuántas camisetas rotan
+    const SEGUNDOS = 4;      // cada cuánto cambian
+
+    // Elige camisetas al azar, sin repetir
+    const elegidas = CAMISETAS.map(c => [Math.random(), c]).sort((a, b) => a[0] - b[0]).slice(0, CANTIDAD).map(x => x[1]);
+    const fotoDe = c => c.id === TIENDA.portada.camiseta ? TIENDA.portada.foto : c.fotos[1] || c.fotos[0];
+    elegidas.forEach(c => { new Image().src = fotoDe(c); });   // las carga antes de mostrarlas
+
+    let actual = 0;
+    const mostrar = () => {
+      const c = elegidas[actual];
+      $('portada').innerHTML = foto(fotoDe(c), 'Modelo con la camiseta ' + nombre(c)) +
+        `<div><h1>${esc(c.equipo)}</h1><p>Camiseta ${esc(c.version)}</p><a class="boton" href="#${esc(c.id)}">Ver camiseta</a></div>`;
+    };
+    mostrar();
+
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
+      // Se detiene con el mouse encima o si la portada no está a la vista
+      if (document.hidden || $('vista-tienda').hidden || $('portada').matches(':hover, :focus-within')) return;
+      actual = (actual + 1) % elegidas.length;
+      mostrar();
+    }, SEGUNDOS * 1000);
+
     $('bloques').innerHTML =
       `<a href="#clubes">${foto(TIENDA.fotoClubes, '')}<span>Clubes</span></a>` +
       `<a href="#selecciones">${foto(TIENDA.fotoSelecciones, '')}<span>Selecciones</span></a>`;
@@ -63,6 +83,7 @@
           ${tallas.length ? `<h2>Talla</h2><div class="tallas">${tallas.map(t => `<button type="button" aria-pressed="false">${esc(t)}</button>`).join('')}</div>` : ''}
           ${TIENDA.whatsapp ? '<a class="boton" id="pedir" target="_blank" rel="noopener">Pedir por WhatsApp</a>' : ''}
           <dl>${datos.map(d => `<dt>${d[0]}</dt><dd>${esc(d[1])}</dd>`).join('')}</dl>
+         <ul class="notas">${(TIENDA.notas || []).map(n => `<li>${esc(n)}</li>`).join('')}</ul>
         </div>
       </article>
       <section class="mas"><h2>Más camisetas</h2><ul class="rejilla">${otras.map(tarjeta).join('')}</ul></section>`;
