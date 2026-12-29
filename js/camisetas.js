@@ -6,14 +6,20 @@
 const TIENDA = {
   // Número de WhatsApp con código de país, solo dígitos. Ejemplo: '51' + tu número.
   // Si lo dejas vacío, el botón de WhatsApp no aparece.
-  whatsapp: '',
+  whatsapp: '51981577393',
 
   // Camiseta grande de la portada: su id y la foto (horizontal).
   portada: { camiseta: 'liverpool-negra', foto: 'img/portada.jpg' },
 
   // Fotos de los dos bloques de la portada.
   fotoClubes: 'img/camisetas/manchester-united-negra/modelo.jpg',
-  fotoSelecciones: 'img/camisetas/espana-1994/modelo.jpg'
+  fotoSelecciones: 'img/camisetas/espana-1994/modelo.jpg',
+
+  // Notas que aparecen dentro de cada camiseta
+  notas: [
+    'Imágenes referenciales.',
+    'Tallas exactas. Algunos prefieren pedir una talla más.'
+  ]
 };
 
 /* ------------------------------------------------------------
