@@ -139,3 +139,22 @@ footer p { grid-column: 1 / -1; max-width: 70ch; color: #b9bdc0; font-size: 13px
   footer nav { justify-content: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+
+/* ---------- Portada que rota y notas ---------- */
+.notas { margin: 24px 0 0; padding: 16px 16px 16px 34px; background: var(--foto); font-size: 14px; }
+.notas li + li { margin-top: 6px; }
+@media (min-width: 641px) {
+  .portada { display: grid; grid-template-columns: 1fr 1fr; background: var(--foto); }
+  .portada img { order: 2; object-position: 45% 25%; }
+  .portada div { position: static; align-self: end; max-width: none; padding: 0 24px 56px var(--margen); }
+  .portada h1, .portada p { padding: 0; background: none; }
+  .portada p { margin: 12px 0 24px; }
+}
+@media (max-width: 640px) { .portada div { min-height: 224px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .portada img { animation: aparecer .6s; }
+  @keyframes aparecer { from { opacity: 0; } }
+}
+
+
